@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Acronym Generator</title>
+  <style>
+    body { 
+      font-family: 'Segoe UI', Tahoma, sans-serif; 
+      text-align: center; 
+      padding: 60px; 
+      background: #f9fafb; 
+    }
+    h1 { font-size: 2.5rem; margin-bottom: 20px; }
+    input { 
+      font-size: 1.2rem; 
+      padding: 8px 12px; 
+      border: 2px solid #ddd; 
+      border-radius: 8px; 
+    }
+    button { 
+      padding: 10px 18px; 
+      font-size: 1.1rem; 
+      margin-left: 10px; 
+      cursor: pointer; 
+      border: none; 
+      border-radius: 8px; 
+      background: #2563eb; 
+      color: white; 
+    }
+    .acronym { font-size: 1.6rem; margin: 12px 0; }
+    .letter { font-weight: bold; color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>✨ Acronym Generator ✨</h1>
+  <div>
+    <input id="wordInput" type="text" placeholder="Enter a word (e.g. TEAM)" />
+    <button onclick="generate()">Generate</button>
+  </div>
+  <div id="output"></div>
+
+  <script>
+    // Simple word bank (extendable)
+    const wordBank = {
+      A: ["Amazing", "Adventurous", "Authentic", "Awesome", "Ambitious"],
+      B: ["Brilliant", "Bold", "Brave", "Bright", "Benevolent"],
+      C: ["Creative", "Caring", "Confident", "Cheerful", "Curious"],
+      D: ["Determined", "Dynamic", "Devoted", "Dashing", "Dependable"],
+      E: ["Excellent", "Energetic", "Empathetic", "Encouraging", "Enthusiastic"],
+      F: ["Fantastic", "Friendly", "Faithful", "Fearless", "Flexible"],
+      G: ["Great", "Generous", "Genuine", "Grounded", "Gentle"],
+      H: ["Honest", "Helpful", "Heroic", "Humble", "Hopeful"],
+      I: ["Inspiring", "Innovative", "Independent", "Imaginative", "Incredible"],
+      J: ["Joyful", "Just", "Jovial", "Judicious", "Jubilant"],
+      K: ["Kind", "Knowledgeable", "Keen", "Kingly", "Kooky"],
+      L: ["Loving", "Loyal", "Legendary", "Leader", "Likable"],
+      M: ["Motivated", "Magnificent", "Mindful", "Mighty", "Marvelous"],
+      N: ["Noble", "Nice", "Nurturing", "Notable", "Neat"],
+      O: ["Optimistic", "Outstanding", "Open-minded", "Original", "Observant"],
+      P: ["Positive", "Powerful", "Passionate", "Patient", "Playful"],
+      Q: ["Quick-witted", "Quietly strong", "Quirky", "Quality-focused", "Quick-thinking"],
+      R: ["Reliable", "Radiant", "Resourceful", "Respectful", "Resilient"],
+      S: ["Strong", "Smart", "Supportive", "Selfless", "Spectacular"],
+      T: ["Talented", "Trustworthy", "Thoughtful", "Terrific", "Tenacious"],
+      U: ["Unique", "Upbeat", "Understanding", "Uplifting", "Unstoppable"],
+      V: ["Valiant", "Versatile", "Vibrant", "Victorious", "Visionary"],
+      W: ["Wise", "Wonderful", "Warmhearted", "Witty", "Welcoming"],
+      X: ["Xenial", "Xtraordinary", "Xpressive", "Xciting", "Xemplary"],
+      Y: ["Youthful", "Yielding", "Yare (ready)", "Yearning", "Yes-minded"],
+      Z: ["Zealous", "Zany", "Zestful", "Zen", "Zooming"]
+    };
+
+    function randomWord(letter) {
+      const words = wordBank[letter.toUpperCase()];
+      if (!words) return letter; // fallback if no word exists
+      return words[Math.floor(Math.random() * words.length)];
+    }
+
+    function generate() {
+      const word = document.getElementById("wordInput").value.trim().toUpperCase();
+      const container = document.getElementById("output");
+      container.innerHTML = "";
+
+      if (!word) {
+        container.innerHTML = "<p>Please enter a word.</p>";
+        return;
+      }
+
+      for (let char of word) {
+        const div = document.createElement("div");
+        div.className = "acronym";
+        div.innerHTML = `<span class="letter">${char}</span> = ${randomWord(char)}`;
+        container.appendChild(div);
+      }
+    }
+  </script>
+</body>
+</html>
