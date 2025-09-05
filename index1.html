@@ -35,48 +35,21 @@
   <h1>✨ Acronym Generator ✨</h1>
   <div>
     <input id="wordInput" type="text" placeholder="Enter a word (e.g. TEAM)" />
-    <button onclick="generate()">Generate</button>
+    <button onclick="generateFacts()">Generate</button>
   </div>
   <div id="output"></div>
 
   <script>
     // Simple word bank (extendable)
-    const wordBank = {
-      A: ["Amazing", "Adventurous", "Authentic", "Awesome", "Ambitious"],
-      B: ["Brilliant", "Bold", "Brave", "Bright", "Benevolent"],
-      C: ["Creative", "Caring", "Confident", "Cheerful", "Curious"],
-      D: ["Determined", "Dynamic", "Devoted", "Dashing", "Dependable"],
-      E: ["Excellent", "Energetic", "Empathetic", "Encouraging", "Enthusiastic"],
-      F: ["Fantastic", "Friendly", "Faithful", "Fearless", "Flexible"],
-      G: ["Great", "Generous", "Genuine", "Grounded", "Gentle"],
-      H: ["Honest", "Helpful", "Heroic", "Humble", "Hopeful"],
-      I: ["Inspiring", "Innovative", "Independent", "Imaginative", "Incredible"],
-      J: ["Joyful", "Just", "Jovial", "Judicious", "Jubilant"],
-      K: ["Kind", "Knowledgeable", "Keen", "Kingly", "Kooky"],
-      L: ["Loving", "Loyal", "Legendary", "Leader", "Likable"],
-      M: ["Motivated", "Magnificent", "Mindful", "Mighty", "Marvelous"],
-      N: ["Noble", "Nice", "Nurturing", "Notable", "Neat"],
-      O: ["Optimistic", "Outstanding", "Open-minded", "Original", "Observant"],
-      P: ["Positive", "Powerful", "Passionate", "Patient", "Playful"],
-      Q: ["Quick-witted", "Quietly strong", "Quirky", "Quality-focused", "Quick-thinking"],
-      R: ["Reliable", "Radiant", "Resourceful", "Respectful", "Resilient"],
-      S: ["Strong", "Smart", "Supportive", "Selfless", "Spectacular"],
-      T: ["Talented", "Trustworthy", "Thoughtful", "Terrific", "Tenacious"],
-      U: ["Unique", "Upbeat", "Understanding", "Uplifting", "Unstoppable"],
-      V: ["Valiant", "Versatile", "Vibrant", "Victorious", "Visionary"],
-      W: ["Wise", "Wonderful", "Warmhearted", "Witty", "Welcoming"],
-      X: ["Xenial", "Xtraordinary", "Xpressive", "Xciting", "Xemplary"],
-      Y: ["Youthful", "Yielding", "Yare (ready)", "Yearning", "Yes-minded"],
-      Z: ["Zealous", "Zany", "Zestful", "Zen", "Zooming"]
-    };
-
-    function randomWord(letter) {
-      const words = wordBank[letter.toUpperCase()];
-      if (!words) return letter; // fallback if no word exists
-      return words[Math.floor(Math.random() * words.length)];
+    // Fetches a random useless fun fact
+    async function getFunFact() {
+      const response = await fetch("https://uselessfacts.jsph.pl/api/v2/facts/random");
+      const data = await response.json();
+      return data.text;
     }
 
-    function generate() {
+    // Generate acronym with facts
+    async function generateFacts() {
       const word = document.getElementById("wordInput").value.trim().toUpperCase();
       const container = document.getElementById("output");
       container.innerHTML = "";
@@ -89,7 +62,8 @@
       for (let char of word) {
         const div = document.createElement("div");
         div.className = "acronym";
-        div.innerHTML = `<span class="letter">${char}</span> = ${randomWord(char)}`;
+        const fact = await getFunFact();
+        div.innerHTML = `<span class="letter">${char}</span> = ${fact}`;
         container.appendChild(div);
       }
     }
